@@ -222,6 +222,7 @@ static void socks5_read_auth_methods(struct bufferevent *buffev, redsocks_client
 
 static void socks5_read_auth_reply(struct bufferevent *buffev, redsocks_client *client, socks5_client *socks5)
 {
+	(void)socks5;
 	socks5_auth_reply reply;
 
 	if (redsocks_read_expected(client, bufferevent_get_input(buffev), &reply, sizes_equal, sizeof(reply)) < 0)

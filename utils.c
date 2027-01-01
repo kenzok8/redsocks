@@ -535,6 +535,7 @@ int make_socket_transparent(int fd)
 
 int apply_tcp_fastopen(int fd)
 {
+(void)fd;
 #ifdef TCP_FASTOPEN
 #ifdef __APPLE__
     int opt = 1;

@@ -269,6 +269,7 @@ return_tcp2:
 
 static void tcpdns_pkt_from_client(int fd, short what, void *_arg)
 {
+    (void)what;
     tcpdns_instance *self = _arg;
     dns_request * req = NULL;
     struct timeval tv;

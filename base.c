@@ -267,6 +267,7 @@ static int getdestaddr_iptables(
 	const struct sockaddr_storage *bindaddr,
 	struct sockaddr_storage *destaddr)
 {
+	(void)bindaddr;
 	socklen_t socklen = sizeof(*destaddr);
 	int error;
 
@@ -296,6 +297,8 @@ static int getdestaddr_generic(
 	const struct sockaddr_storage *bindaddr,
 	struct sockaddr_storage *destaddr)
 {
+	(void)client;
+	(void)bindaddr;
 	socklen_t socklen = sizeof(*destaddr);
 	int error;
 

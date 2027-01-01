@@ -416,6 +416,7 @@ static int ss_instance_init(struct redsocks_instance_t *instance)
 
 static void ss_instance_fini(struct redsocks_instance_t *instance)
 {
+    (void)instance;
 }
 
 relay_subsys shadowsocks_subsys =

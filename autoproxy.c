@@ -147,6 +147,7 @@ app_subsys autoproxy_app_subsys =
 
 static autoproxy_config * get_config(redsocks_client * client)
 {
+    (void)client;
     // TODO: By far, only the first configuration section takes effect.
     // We need to find a proper way to let user specify which config section
     // to associate with.
@@ -220,6 +221,7 @@ static void auto_confirm_connection(redsocks_client * client)
 
 static void auto_recv_timeout_cb(evutil_socket_t fd, short events, void * arg)
 {
+    (void)fd;
     redsocks_client *client = arg;
     autoproxy_client * aclient = get_autoproxy_client(client);
 

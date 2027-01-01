@@ -367,6 +367,7 @@ static void redsocks_relay_writecb(redsocks_client *client, struct bufferevent *
 
 static void redsocks_relay_relayreadcb(struct bufferevent *from, void *_client)
 {
+    (void)from;
     redsocks_client *client = _client;
     redsocks_touch_client(client);
     redsocks_relay_readcb(client, client->relay, client->client);
@@ -374,6 +375,7 @@ static void redsocks_relay_relayreadcb(struct bufferevent *from, void *_client)
 
 static void redsocks_relay_relaywritecb(struct bufferevent *to, void *_client)
 {
+    (void)to;
     redsocks_client *client = _client;
     redsocks_touch_client(client);
     redsocks_relay_writecb(client, client->client, client->relay);
@@ -381,6 +383,7 @@ static void redsocks_relay_relaywritecb(struct bufferevent *to, void *_client)
 
 static void redsocks_relay_clientreadcb(struct bufferevent *from, void *_client)
 {
+    (void)from;
     redsocks_client *client = _client;
     redsocks_touch_client(client);
     redsocks_relay_readcb(client, client->client, client->relay);
@@ -388,6 +391,7 @@ static void redsocks_relay_clientreadcb(struct bufferevent *from, void *_client)
 
 static void redsocks_relay_clientwritecb(struct bufferevent *to, void *_client)
 {
+    (void)to;
     redsocks_client *client = _client;
     redsocks_touch_client(client);
     redsocks_relay_writecb(client, client->relay, client->client);
@@ -720,6 +724,8 @@ int redsocks_connect_relay(redsocks_client *client)
 
 static void redsocks_accept_backoff(int fd, short what, void *_arg)
 {
+    (void)fd;
+    (void)what;
     redsocks_instance *self = _arg;
 
     /* Isn't it already deleted? EV_PERSIST has nothing common with timeouts in
@@ -759,6 +765,7 @@ void redsocks_close_internal(int fd, const char* file, int line, const char *fun
 
 static void redsocks_accept_client(int fd, short what, void *_arg)
 {
+    (void)what;
     redsocks_instance *self = _arg;
     redsocks_client   *client = NULL;
     struct sockaddr_storage clientaddr;
@@ -979,6 +986,9 @@ static void redsocks_audit_instance(redsocks_instance *instance)
 
 static void redsocks_audit(int sig, short what, void *_arg)
 {
+    (void)sig;
+    (void)what;
+    (void)_arg;
     redsocks_instance * tmp, *instance = NULL;
 
     list_for_each_entry_safe(instance, tmp, &instances, list)

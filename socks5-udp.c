@@ -164,6 +164,7 @@ static void socks5_forward_pkt(redudp_client *client, struct sockaddr *destaddr,
 
 static void socks5_pkt_from_socks(int fd, short what, void *_arg)
 {
+    (void)what;
     redudp_client *client = _arg;
     socks5_client *socks5client = (void*)(client + 1);
     union {
@@ -457,6 +458,8 @@ fail:
 
 static void socks5_relay_error(struct bufferevent *buffev, short what, void *_arg)
 {
+    (void)buffev;
+    (void)what;
     redudp_client *client = _arg;
     // TODO: FIXME: Implement me
     redudp_log_error(client, LOG_NOTICE, "socks5_relay_error");
@@ -481,11 +484,13 @@ static void socks5_connect_relay(redudp_client *client)
 
 static int socks5_instance_init(struct redudp_instance_t *instance)
 {
+    (void)instance;
     return 0;
 }
 
 static void socks5_instance_fini(struct redudp_instance_t *instance)
 {
+    (void)instance;
 }
 
 udprelay_subsys socks5_udp_subsys =

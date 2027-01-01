@@ -55,6 +55,7 @@ static int ss_is_valid_cred(const char *method, const char *password)
 
 static void ss_client_init(redudp_client *client)
 {
+    (void)client;
 }
 
 static void ss_client_fini(redudp_client *client)
@@ -71,6 +72,7 @@ static void ss_client_fini(redudp_client *client)
 
 static void ss_forward_pkt(redudp_client *client, struct sockaddr* destaddr, void *data, size_t pktlen)
 {
+    (void)destaddr;
     ss_client *ssclient = (void*)(client + 1);
     ss_instance * ss = (ss_instance *)(client->instance+1);
     struct sockaddr_storage * relayaddr = &client->instance->config.relayaddr;
@@ -156,6 +158,7 @@ static void ss_forward_pkt(redudp_client *client, struct sockaddr* destaddr, voi
 
 static void ss_pkt_from_server(int fd, short what, void *_arg)
 {
+    (void)what;
     redudp_client *client = _arg;
     ss_client *ssclient = (void*)(client + 1);
     ss_instance * ss = (ss_instance *)(client->instance+1);
@@ -235,6 +238,7 @@ static void ss_pkt_from_server(int fd, short what, void *_arg)
 
 static int ss_ready_to_fwd(struct redudp_client_t *client)
 {
+    (void)client;
     return 1; 
 }
 

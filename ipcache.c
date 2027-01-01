@@ -218,6 +218,9 @@ static int save_cache(const char * path)
 
 static void cache_auto_saver(int sig, short what, void *_arg)
 {
+    (void)sig;
+    (void)what;
+    (void)_arg;
     cache_config * config = get_config();
     if (is_cache_changed() && config->cache_file)
     {

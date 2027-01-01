@@ -39,10 +39,12 @@ static void direct_relay_init(redsocks_client *client)
 
 static void direct_relay_fini(redsocks_client *client)
 {
+    (void)client;
 }
 
 static void direct_write_cb(struct bufferevent *buffev, void *_arg)
 {
+    (void)buffev;
     redsocks_client *client = _arg;
     redsocks_touch_client(client);
     if (client->state == 0)

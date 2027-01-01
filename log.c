@@ -71,6 +71,9 @@ static void logfile_msg(const char *file, int line, const char *func, int priori
 
 static void syslog_msg(const char *file, int line, const char *func, int priority, const char *message, const char *appendix)
 {
+	(void)file;
+	(void)line;
+	(void)func;
 	if (appendix)
 		syslog(priority, "%s: %s\n", message, appendix);
 	else

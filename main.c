@@ -53,12 +53,18 @@ static struct event_base * g_event_base = NULL;
 
 static void terminate(int sig, short what, void *_arg)
 {
+    (void)sig;
+    (void)what;
+    (void)_arg;
     if (g_event_base && event_base_loopbreak(g_event_base) != 0)
         log_error(LOG_WARNING, "event_loopbreak");
 }
 
 static void dump_handler(int sig, short what, void *_arg)
 {
+    (void)sig;
+    (void)what;
+    (void)_arg;
     app_subsys **ss;
     FOREACH(ss, subsystems) {
         if ((*ss)->dump) {

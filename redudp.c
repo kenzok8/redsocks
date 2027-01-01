@@ -209,6 +209,7 @@ fail:
  */
 static void bound_udp_action(const void *nodep, const VISIT which, const int depth)
 {
+    (void)depth;
     time_t now;
     struct bound_udp *datap;
     void *parent;
@@ -367,6 +368,8 @@ void redudp_flush_queue(redudp_client *client)
 
 static void redudp_timeout(int fd, short what, void *_arg)
 {
+    (void)fd;
+    (void)what;
     redudp_client *client = _arg;
     redudp_log_error(client, LOG_DEBUG, "Client timeout. First: %li, last_client: %li, last_relay: %li.",
                      client->first_event, client->last_client_event, client->last_relay_event);
@@ -418,6 +421,7 @@ fail:
 
 static void redudp_pkt_from_client(int fd, short what, void *_arg)
 {
+    (void)what;
     redudp_instance *self = _arg;
     struct sockaddr_storage clientaddr, destaddr, *pdestaddr;
     ssize_t pktlen;
@@ -745,6 +749,9 @@ static struct event * audit_event = NULL;
 
 static void redudp_audit(int sig, short what, void *_arg)
 {
+    (void)sig;
+    (void)what;
+    (void)_arg;
     twalk(root_bound_udp, bound_udp_action);
 }
 

@@ -793,6 +793,7 @@ static void cipher_context_set_iv(const enc_info * info, cipher_ctx_t *ctx, uint
 
 static void cipher_context_release(enc_info * info, cipher_ctx_t *ctx)
 {
+    (void)info;
 #if defined(USE_CRYPTO_OPENSSL)
     cipher_evp_t evp = ctx->evp;
     if (evp != NULL) {

@@ -14,7 +14,7 @@ SRCS := $(OBJS:.o=.c)
 CONF := config.h
 DEPS := .depend
 OUT := redsocks2
-VERSION := 0.73.3
+VERSION := 0.73.4
 OS := $(shell uname)
 
 LIBS := -levent
